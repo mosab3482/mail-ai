@@ -34,7 +34,7 @@ def send_reply(to: str, subject: str, body: str, language: str = "en") -> bool:
         msg.attach(text_part)
         msg.attach(html_part)
 
-        with smtplib.SMTP_SSL(settings.SMTP_HOST, settings.SMTP_PORT) as server:
+        with smtplib.SMTP_SSL(settings.SMTP_HOST, settings.SMTP_PORT, timeout=10) as server:
             server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
             server.sendmail(settings.SMTP_USER, to, msg.as_string())
 

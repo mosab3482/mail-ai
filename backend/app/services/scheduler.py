@@ -24,8 +24,10 @@ def process_inbox():
             if exists:
                 continue
 
+            logger.info(f"Classifying email {raw['message_id']}...")
             language = detect_language(raw["body"] + " " + raw["subject"])
             category = classify_email(raw["subject"], raw["body"], language)
+            logger.info(f"Classified as {category} ({language})")
 
             # Save email to DB
             email_obj = Email(
@@ -42,10 +44,14 @@ def process_inbox():
             db.flush()  # get the ID
 
             # Generate AI reply
+            logger.info(f"Generating AI reply for {raw['message_id']}...")
             reply_text = generate_reply(raw["subject"], raw["body"], language)
+            logger.info("AI reply generated.")
 
             # Send reply via SMTP
+            logger.info(f"Sending SMTP reply to {raw['sender']}...")
             sent = send_reply(raw["sender"], raw["subject"], reply_text, language)
+            logger.info(f"SMTP send result: {sent}")
 
             reply_obj = Reply(
                 email_id=email_obj.id,
