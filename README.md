@@ -28,7 +28,7 @@
 ### 2. Clone & Configure
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/mosab3482/Mail_AI
 cd Mail_AI
 
 # Copy and fill in your credentials
