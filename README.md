@@ -1,3 +1,6 @@
+> **📦 Archived — superseded by [mailai-saas](https://github.com/mosab3482/mailai-saas).**
+> This is the original single-tenant prototype (IMAP polling + Groq + vanilla JS dashboard). The multi-tenant SaaS version adds OAuth, billing, knowledge-base uploads and a React dashboard.
+
 # MailAI — AI-Powered Email Auto-Responder
 ### Powered by OdaTech Solutions
 
@@ -28,8 +31,8 @@
 ### 2. Clone & Configure
 
 ```bash
-git clone https://github.com/mosab3482/Mail_AI
-cd Mail_AI
+git clone https://github.com/mosab3482/mail-ai
+cd mail-ai
 
 # Copy and fill in your credentials
 cp .env.example .env
@@ -153,3 +156,9 @@ docker-compose down -v       # also delete database volume
 ---
 
 *Built for OdaTech Solutions — Cloud Solutions & Technical Support*
+
+---
+
+## License
+
+[MIT](LICENSE) © Mosab Mohammed Alawad
